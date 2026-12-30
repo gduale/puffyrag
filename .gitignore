@@ -1,0 +1,30 @@
+# Local archives, indexes and exports
+archives/
+data/
+work/
+*.mbox
+*.eml
+*.sqlite*
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# System files and release archives
+.DS_Store
+*.zip
+README.pdf
+misc.mbox
+tech.mbox

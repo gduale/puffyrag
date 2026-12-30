@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuffyRAG</title>
+<link rel="icon" href="/fish.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<button id="veil" aria-label="Hide menu"></button>
+<aside id="sidebar">
+  <button type="button" class="brand" id="home" aria-label="PuffyRAG home" title="Back to home"><span class="logo" data-icon="terminal" aria-hidden="true"></span>PuffyRAG</button>
+  <button class="new" id="new"><i data-icon="plus"></i>New chat</button>
+  <button class="nav" id="find"><i data-icon="search"></i>Search<kbd>⌘ K</kbd></button>
+  <h2>Mailing lists</h2>
+  <div id="lists"></div>
+  <h2>History</h2>
+  <div id="history"></div>
+  <div class="base">
+    <button class="nav" id="settings"><i data-icon="sliders"></i>Settings</button>
+  </div>
+</aside>
+<main>
+  <header>
+    <button class="square" id="panel" title="Toggle menu" aria-label="Menu" data-icon="panel"></button>
+    <div class="divider"></div><strong id="title">Assistant</strong>
+    <button id="status" title="Model status"><span class="dot"></span><span id="model">Ollama</span></button>
+    <button class="square" id="theme" title="Switch theme" aria-label="Switch theme" data-icon="moon"></button>
+  </header>
+  <div id="scroll">
+    <div id="content">
+      <section id="welcome">
+        <img src="/fish.svg" alt="" width="226" height="100">
+        <h1>Ask the archives</h1>
+        <p id="subtitle">Ask a question about the OpenBSD mailing lists.</p>
+      </section>
+      <section id="feed" aria-live="polite"></section>
+      <div id="dock">
+        <form id="form">
+          <div id="scope" hidden><span></span><button aria-label="Remove thread filter" type="button" class="square" data-icon="x"></button></div>
+          <textarea rows="2" id="question" aria-label="Question" placeholder="Ask a question about OpenBSD…" required></textarea>
+          <div class="tools">
+            <label class="picker"><i data-icon="layers"></i><span id="listName">All lists</span><i data-icon="down"></i>
+              <select id="list" aria-label="Mailing list"><option value="">All lists</option></select>
+            </label>
+            <label class="picker"><i data-icon="sliders"></i><span id="modeName">Hybrid</span><i data-icon="down"></i>
+              <select id="mode" aria-label="Search mode"><option value="hybrid">Hybrid</option><option value="text">Keywords</option><option value="semantic">Semantic</option></select>
+            </label>
+            <button type="submit" id="send" title="Send (Enter)" aria-label="Send" data-icon="up"></button>
+          </div>
+        </form>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <section id="examples">
+        <h2>Example questions</h2>
+        <button data-example="network">How do I set up a WireGuard tunnel on OpenBSD?</button>
+        <button data-example="box">Why does pkg_add fail after an upgrade?</button>
+        <button data-example="drive">How do I set up RAID 1 with softraid?</button>
+      </section>
+      <section id="results"></section>
+    </div>
+  </div>
+  <footer><i data-icon="lock"></i>All processing runs locally</footer>
+</main>
+<dialog id="prefs">
+  <div class="dialogbar"><strong>Settings</strong><button class="square close" aria-label="Close" data-icon="x"></button></div>
+  <div class="options">
+    <h2>Search</h2>
+    <label>Threads per answer <select id="top" aria-label="Number of threads"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+    <h2>Local environment</h2>
+    <p id="summary"></p>
+    <button id="refresh" class="minor">Refresh status</button>
+    <h2>History</h2>
+    <p>Chats are stored only in this browser.</p>
+    <button id="clear" class="minor">Clear history</button>
+  </div>
+</dialog>
+<dialog id="reader">
+  <div class="dialogbar"><strong id="readerTitle">Discussion thread</strong><button class="square close" aria-label="Close" data-icon="x"></button></div>
+  <div id="messages"></div>
+  <div class="actions"><button id="focusThread" class="new"><i data-icon="chat"></i>Ask about this thread</button></div>
+</dialog>
+</body>
+</html>
